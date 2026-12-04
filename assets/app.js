@@ -5,7 +5,8 @@
   const GH_API = 'https://api.github.com';
   const CFG_KEY = 'spt.config';
   const THEME_KEY = 'spt.theme';
-  const STALE_MS = 3 * 60 * 60 * 1000;
+  // GitHub 对 schedule 有节流，实际每天只触发两三次，阈值按真实频率给足余量
+  const STALE_MS = 12 * 60 * 60 * 1000;
 
   const state = {
     config: readConfig(),
@@ -461,7 +462,7 @@
     const stale = !state.loading && Number.isFinite(age) && age > STALE_MS;
     if (stale) {
       staleBanner.hidden = false;
-      staleBanner.innerHTML = `<span>数据已经 ${Math.round(age / 3600000)} 小时没有更新，定时任务可能失败了。</span><button type="button" id="stale-retry">重试</button>`;
+      staleBanner.innerHTML = `<span>数据已经是 ${Math.round(age / 3600000)} 小时前的了。</span><button type="button" id="stale-retry">重试</button>`;
       el('stale-retry')?.addEventListener('click', () => manualRefresh());
     } else {
       staleBanner.hidden = true;

@@ -2,8 +2,8 @@ name: refresh-prices
 
 on:
   schedule:
-    # 每小时第 5 分钟；整点前后 GitHub 排队最拥堵，错开可显著减少延迟
-    - cron: '5 * * * *'
+    # 每 6 小时一次。GitHub 对 schedule 有节流，写更密也不会真的跑更密
+    - cron: '0 */6 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [refresh]
