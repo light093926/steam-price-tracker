@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T00:16:32.826Z",
+  "generated": "2026-11-24T22:47:44.103Z",
   "currency": "CNY",
   "itad": true,
   "items": [
@@ -7,7 +7,7 @@
       "appid": 2358720,
       "name": "黑神话：悟空",
       "name_en": "Black Myth: Wukong",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/2358720/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header_schinese.jpg?t=1760601605",
       "store_url": "https://store.steampowered.com/app/2358720/",
       "free": false,
       "unavailable": false,
@@ -53,7 +53,7 @@
       "appid": 4225980,
       "name": "空之轨迹 the 2nd",
       "name_en": "Trails in the Sky 2nd Chapter",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/4225980/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225980/7e2f29dcf817ea28698ed1e27f4b86c98ebf1aa3/header_schinese.jpg?t=1790979567",
       "store_url": "https://store.steampowered.com/app/4225980/",
       "free": false,
       "unavailable": false,
@@ -91,13 +91,13 @@
       "appid": 1903340,
       "name": "光与影：33号远征队",
       "name_en": "Clair Obscur: Expedition 33",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/1903340/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/b3cb63bf5aa3ffd7790310e4361050c368569314/header_schinese.jpg?t=1794930905",
       "store_url": "https://store.steampowered.com/app/1903340/",
       "free": false,
       "unavailable": false,
-      "now": 20640,
-      "initial": 25800,
-      "cut": 20,
+      "now": 21800,
+      "initial": 21800,
+      "cut": 0,
       "currency": "CNY",
       "steam_low": {
         "price": 17440,
@@ -109,8 +109,8 @@
         "shop": "2game"
       },
       "low_source": "steam",
-      "flag": "on_sale",
-      "diff_pct": 18,
+      "flag": "none",
+      "diff_pct": 25,
       "stale": false,
       "note": "",
       "pinned": false,
@@ -194,10 +194,6 @@
         {
           "t": "2026-11-12T18:16:42+01:00",
           "p": 21800
-        },
-        {
-          "t": "2026-12-04T00:16:32.826Z",
-          "p": 20640
         }
       ]
     },
@@ -205,7 +201,7 @@
       "appid": 1638220,
       "name": "轩辕剑叁外传 天之痕",
       "name_en": "Xuan-Yuan Sword: The Scar of the Sky",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/1638220/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1638220/header.jpg?t=1728542813",
       "store_url": "https://store.steampowered.com/app/1638220/",
       "free": false,
       "unavailable": false,
@@ -290,7 +286,7 @@
           "p": 1560
         },
         {
-          "t": "2026-11-24T19:18:15+01:00",
+          "t": "2026-11-24T22:47:44.103Z",
           "p": 3900
         }
       ]
@@ -299,13 +295,13 @@
       "appid": 1086940,
       "name": "博德之门3",
       "name_en": "Baldur's Gate 3",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1777363040",
       "store_url": "https://store.steampowered.com/app/1086940/",
       "free": false,
       "unavailable": false,
-      "now": 26800,
+      "now": 18760,
       "initial": 26800,
-      "cut": 0,
+      "cut": 30,
       "currency": "CNY",
       "steam_low": {
         "price": 18760,
@@ -317,8 +313,8 @@
         "shop": "Steam"
       },
       "low_source": "steam",
-      "flag": "none",
-      "diff_pct": 43,
+      "flag": "equal_low",
+      "diff_pct": 0,
       "stale": false,
       "note": "",
       "pinned": false,
@@ -394,10 +390,6 @@
         {
           "t": "2026-11-23T19:20:06+01:00",
           "p": 18760
-        },
-        {
-          "t": "2026-11-30T19:29:13+01:00",
-          "p": 26800
         }
       ]
     },
@@ -405,7 +397,7 @@
       "appid": 4115450,
       "name": "影之刃零",
       "name_en": "Phantom Blade Zero",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/4115450/header.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/40b2044606b59e0cdd9fb89738895fea8a22067c/header_schinese.jpg?t=1793261976",
       "store_url": "https://store.steampowered.com/app/4115450/",
       "free": false,
       "unavailable": false,
@@ -432,116 +424,14 @@
         {
           "t": "2026-11-24T08:35:23.978Z",
           "p": 26800
-        },
-        {
-          "t": "2026-11-25T00:33:39.800Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-11-26T03:27:51.291Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-11-27T07:36:42.588Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-11-28T00:17:28.586Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-11-29T03:42:13.203Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-11-30T04:05:58.955Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-12-01T07:34:15.251Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-12-02T05:34:33.287Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-12-03T06:42:02.890Z",
-          "p": 26800
-        },
-        {
-          "t": "2026-12-04T00:16:32.826Z",
-          "p": 26800
-        }
-      ]
-    },
-    {
-      "appid": 814380,
-      "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
-      "name_en": "Sekiro™: Shadows Die Twice - GOTY Edition",
-      "header": "https://cdn.akamai.steamstatic.com/steam/apps/814380/header.jpg",
-      "store_url": "https://store.steampowered.com/app/814380/",
-      "free": false,
-      "unavailable": false,
-      "now": 26800,
-      "initial": 26800,
-      "cut": 0,
-      "currency": "CNY",
-      "steam_low": {
-        "price": 13400,
-        "at": "2026-10-01"
-      },
-      "global_low": {
-        "price": 13400,
-        "at": "2021-06-24",
-        "shop": "Steam"
-      },
-      "low_source": "steam",
-      "flag": "none",
-      "diff_pct": 100,
-      "stale": false,
-      "note": "",
-      "pinned": false,
-      "series": [
-        {
-          "t": "2025-12-18T21:14:23+01:00",
-          "p": 13400
-        },
-        {
-          "t": "2026-01-05T19:50:22+01:00",
-          "p": 26800
-        },
-        {
-          "t": "2026-03-19T18:27:43+01:00",
-          "p": 13400
-        },
-        {
-          "t": "2026-03-26T18:36:37+01:00",
-          "p": 26800
-        },
-        {
-          "t": "2026-06-25T19:20:53+02:00",
-          "p": 13400
-        },
-        {
-          "t": "2026-07-09T19:35:16+02:00",
-          "p": 26800
-        },
-        {
-          "t": "2026-10-01T19:24:54+02:00",
-          "p": 13400
-        },
-        {
-          "t": "2026-10-15T19:17:44+02:00",
-          "p": 26800
         }
       ]
     }
   ],
   "stats": {
-    "total": 7,
+    "total": 6,
     "on_sale": 1,
-    "at_low": 1,
+    "at_low": 2,
     "new_low": 0
   }
 }

@@ -112,7 +112,7 @@ async function steamPriceAll(appids) {
   return found;
 }
 
-/** 名称/封面/是否免费等元数据；payload 较大，只对需要的游戏调用一次 */
+/** 名称/封面/是否免费等元数据；payload 较大，结果缓存到 meta-cache.json 复用 */
 async function steamBasic(appid) {
   const url =
     `https://store.steampowered.com/api/appdetails?appids=${appid}` +
@@ -220,6 +220,13 @@ function classify({ now, low, cut, free }) {
 const headerFor = (item, appid) =>
   item.header || `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
 
+/**
+ * 封面只在缓存缺失时才向 Steam 要一次真实地址。
+ * 老游戏的小写 header.jpg 有固定规律，但新品/未发售游戏的图在带 hash 的
+ * store_item_assets 目录里，路径猜不出来，必须用 appdetails 返回的 header_image。
+ */
+const headerOfCache = (metaCache, appid) => metaCache[String(appid)]?.header ?? null;
+
 const yen = (cents) =>
   Number.isFinite(cents) ? `¥${(cents / 100).toFixed(2)}` : '—';
 
@@ -244,17 +251,26 @@ async function main() {
   const appids = watch.map((w) => w.appid);
   const prices = await steamPriceAll(appids);
 
-  // 元数据补全：没有价格信息、或 watchlist 里没存名称的，拉一次 basic
+  // 元数据补全：缓存里没有封面、没有价格信息、或 watchlist 里没存名称时拉一次 basic
+  const metaCache = await readJson(FILE('data', 'meta-cache.json'), {});
   const meta = new Map();
   const needMeta = watch.filter((w) => {
     const data = prices.get(w.appid);
     const hasPrice = data?.price_overview;
-    return !hasPrice || !w.name;
+    return !hasPrice || !w.name || !headerOfCache(metaCache, w.appid);
   });
   await mapLimit(needMeta, 2, async (w) => {
     try {
       const basic = await steamBasic(w.appid);
-      if (basic) meta.set(w.appid, basic);
+      if (basic) {
+        meta.set(w.appid, basic);
+        if (basic.header_image) {
+          metaCache[String(w.appid)] = {
+            name: basic.name ?? metaCache[String(w.appid)]?.name ?? null,
+            header: basic.header_image,
+          };
+        }
+      }
     } catch (err) {
       console.error(`[steam] basic ${w.appid} 失败：${err.message}`);
     }
@@ -392,9 +408,9 @@ async function main() {
 
     return {
       appid: w.appid,
-      name: b?.name || w.name || `AppID ${w.appid}`,
+      name: b?.name || metaCache[key]?.name || w.name || `AppID ${w.appid}`,
       name_en: c?.title || w.name_en || null,
-      header: b?.header_image || headerFor(w, w.appid),
+      header: b?.header_image || headerOfCache(metaCache, w.appid) || headerFor(w, w.appid),
       store_url: `https://store.steampowered.com/app/${w.appid}/`,
       free,
       unavailable: !po && !free,
@@ -416,6 +432,7 @@ async function main() {
 
   await mkdir(FILE('data'), { recursive: true });
   await writeJson(FILE('data', 'history.json'), series);
+  await writeJson(FILE('data', 'meta-cache.json'), metaCache);
   if (itadOn) await writeJson(FILE('data', 'itad-cache.json'), Object.fromEntries([...fresh, ...stale]));
 
   const stats = {
