@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T12:34:28.878Z",
+  "generated": "2026-12-26T21:28:23.628Z",
   "currency": "CNY",
   "itad": true,
   "items": [
@@ -112,9 +112,9 @@
         "at": "2026-12-17"
       },
       "global_low": {
-        "price": 15200,
-        "at": "2026-12-23",
-        "shop": "GOG"
+        "price": 14998,
+        "at": "2026-12-26",
+        "shop": "GreenManGaming"
       },
       "low_source": "steam",
       "flag": "equal_low",
